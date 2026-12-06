@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A voice-following teleprompter for meeting notes and agendas.">
+    <title>CueDeck | Meeting teleprompter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="shell header-inner">
+            <a href="#" class="brand">
+                <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                CueDeck
+            </a>
+            <span class="header-label">Meeting teleprompter</span>
+        </div>
+    </header>
+
+    <main class="shell">
+        <div class="intro">
+            <h1>Keep your place in the meeting.</h1>
+            <p>Read your notes aloud. CueDeck marks the last word it matches so you can pick up where you left off.</p>
+        </div>
+
+        <div class="workspace">
+            <aside class="settings" aria-label="Teleprompter settings">
+                <form class="panel" id="script-form">
+                    <div class="panel-heading">
+                        <label for="script-input">Meeting notes</label>
+                        <button class="text-button" id="example" type="button">Use example</button>
+                    </div>
+                    <textarea id="script-input" rows="8" maxlength="20000" aria-describedby="format-help" required></textarea>
+                    <p class="format-help" id="format-help">Use # for headings, - for bullets, or 1. for numbered points.</p>
+                    <div class="editor-footer">
+                        <span id="editor-count"></span>
+                        <button class="button primary" type="submit">Load notes</button>
+                    </div>
+                </form>
+
+                <section class="panel" aria-labelledby="settings-title">
+                    <div class="panel-heading"><h2 id="settings-title">Playback settings</h2></div>
+                    <label class="field-label" for="mode">Reading mode</label>
+                    <select id="mode">
+                        <option value="voice">Follow my voice</option>
+                        <option value="auto">Auto scroll</option>
+                    </select>
+                    <p class="mode-help" id="mode-help"></p>
+
+                    <div class="slider-label">
+                        <label for="speed">Auto scroll speed</label>
+                        <output for="speed" id="speed-value">130 wpm</output>
+                    </div>
+                    <input id="speed" type="range" min="60" max="260" step="5" value="130">
+
+                    <div class="slider-label">
+                        <label for="size">Text size</label>
+                        <output for="size" id="size-value">36 px</output>
+                    </div>
+                    <input id="size" type="range" min="22" max="60" step="2" value="36">
+                </section>
+                <nav class="panel outline" id="outline" aria-labelledby="outline-title" hidden>
+                    <h2 id="outline-title">Agenda</h2>
+                    <ul id="agenda-list"></ul>
+                </nav>
+            </aside>
+
+            <section class="deck" id="deck" aria-labelledby="deck-title">
+                <div class="deck-header">
+                    <div>
+                        <h2 id="deck-title">Teleprompter</h2>
+                        <p id="status" class="status" role="status">Ready</p>
+                    </div>
+                    <button class="button deck-button" id="focus-mode" type="button" aria-pressed="false">
+                        <span aria-hidden="true">⛶</span> Focus mode
+                    </button>
+                </div>
+                <div class="bookmark">
+                    <div class="bookmark-content">
+                        <span>Last spoken word</span>
+                        <strong id="last-spoken">Waiting for voice tracking</strong>
+                    </div>
+                    <button class="button deck-button" id="return-word" type="button" disabled>↩ Return to word</button>
+                </div>
+                <div class="reader" id="reader" tabindex="0" aria-label="Script" aria-describedby="reader-help">
+                    <div id="script-lines" class="script-lines"></div>
+                </div>
+                <div class="deck-footer">
+                    <div class="progress-heading">
+                        <p id="progress-text">0 words</p>
+                        <p id="line-text"></p>
+                    </div>
+                    <progress id="progress" value="0" max="1" aria-label="Script progress"></progress>
+                    <div class="playback">
+                        <button class="button play-button" id="play" type="button">Start listening</button>
+                        <button class="button deck-button" id="previous" type="button">← Previous line</button>
+                        <button class="button deck-button" id="next" type="button">Next line →</button>
+                        <button class="button deck-button" id="restart" type="button">Restart</button>
+                    </div>
+                    <p class="reader-help" id="reader-help">Gold marks the last spoken word. The underline shows where to resume. Click any word to move there.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
